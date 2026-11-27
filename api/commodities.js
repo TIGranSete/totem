@@ -1,4 +1,4 @@
-const SOURCE_URL = "https://www.noticiasagricolas.com.br/cotacoes";
+const SOURCE_URL = "https://www.noticiasagricolas.com.br/cotacoes/";
 
 const PRODUCTS = [
   { slug: "soja", label: "SOJA", nameStartsWith: "soja", prefix: "R$ " },
@@ -39,7 +39,11 @@ module.exports = async function handler(req, res) {
 
   try {
     const response = await fetch(SOURCE_URL, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; Totem7Bot/1.0)" },
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+      },
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const html = await response.text();
