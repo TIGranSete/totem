@@ -22,6 +22,36 @@ body.theme-rosa{
   --line-strong: rgba(240,110,181,0.4);
 }
 
+/* Natal: dourado nos detalhes decorativos (vermelho fica só pra cotação em baixa) */
+body.theme-natal{
+  --accent: #F2C94C;
+  --line: rgba(242,201,76,0.18);
+  --line-strong: rgba(242,201,76,0.36);
+}
+
+#snow{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:50;
+}
+#snow span{
+  position:absolute;
+  top:-12px;
+  border-radius:50%;
+  background:#fff;
+  will-change:transform;
+  animation:snowfall linear infinite;
+}
+@keyframes snowfall{
+  from{transform:translate3d(0,-5vh,0);}
+  50%{transform:translate3d(var(--sway),55vh,0);}
+  to{transform:translate3d(0,108vh,0);}
+}
+body.video-playing #snow{display:none;}
+@media (prefers-reduced-motion: reduce){#snow{display:none;}}
+
 *{box-sizing:border-box;margin:0;padding:0;}
 
 html,body{

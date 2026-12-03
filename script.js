@@ -282,10 +282,43 @@ function applyCommodities(data) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// Outubro Rosa: tema rosa nos detalhes decorativos durante outubro (mês 9)
+// Temas sazonais (detalhes decorativos). Meses em JS: 0 = janeiro ... 11 = dezembro.
+// Outubro Rosa (mês 9) fica desligado; Natal (mês 11) liga sozinho em dezembro.
 const THEME_ROSA_ENABLED = false;
+const THEME_NATAL_ENABLED = true;
+const MASCOTE_NORMAL = "mascote.png";
+const MASCOTE_NATAL = "mascote-natal.png";
+const SNOW_FLAKES = 26;
+
+function buildSnow() {
+  if (document.getElementById("snow")) return;
+  const snow = document.createElement("div");
+  snow.id = "snow";
+  snow.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < SNOW_FLAKES; i++) {
+    const f = document.createElement("span");
+    const size = 3 + Math.random() * 5;
+    f.style.left = (Math.random() * 100) + "vw";
+    f.style.width = f.style.height = size + "px";
+    f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    f.style.animationDuration = (12 + Math.random() * 14).toFixed(1) + "s";
+    f.style.animationDelay = (-Math.random() * 26).toFixed(1) + "s";
+    f.style.setProperty("--sway", (Math.random() * 60 - 30).toFixed(0) + "px");
+    snow.appendChild(f);
+  }
+  document.body.appendChild(snow);
+}
+
 function applySeasonalTheme() {
-  document.body.classList.toggle("theme-rosa", THEME_ROSA_ENABLED && new Date().getMonth() === 9);
+  const month = new Date().getMonth();
+  const natal = THEME_NATAL_ENABLED && month === 11;
+  document.body.classList.toggle("theme-rosa", THEME_ROSA_ENABLED && month === 9);
+  document.body.classList.toggle("theme-natal", natal);
+  const mascote = document.querySelector(".mascote");
+  const wanted = natal ? MASCOTE_NATAL : MASCOTE_NORMAL;
+  if (mascote && !mascote.src.endsWith(wanted)) mascote.src = wanted;
+  if (natal) buildSnow();
+  else document.getElementById("snow")?.remove();
 }
 applySeasonalTheme();
 setInterval(applySeasonalTheme, 60 * 60 * 1000);
