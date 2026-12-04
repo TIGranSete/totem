@@ -288,6 +288,8 @@ const THEME_ROSA_ENABLED = false;
 const THEME_NATAL_ENABLED = true;
 const MASCOTE_NORMAL = "mascote.png";
 const MASCOTE_NATAL = "mascote-natal.png";
+const LOGO_NORMAL = "logo.png";
+const LOGO_NATAL = "logo-natal.png";
 const SNOW_FLAKES = 26;
 
 function buildSnow() {
@@ -317,6 +319,9 @@ function applySeasonalTheme() {
   const mascote = document.querySelector(".mascote");
   const wanted = natal ? MASCOTE_NATAL : MASCOTE_NORMAL;
   if (mascote && !mascote.src.endsWith(wanted)) mascote.src = wanted;
+  const logo = document.querySelector(".brand-logo");
+  const wantedLogo = natal ? LOGO_NATAL : LOGO_NORMAL;
+  if (logo && !logo.src.endsWith(wantedLogo)) logo.src = wantedLogo;
   if (natal) buildSnow();
   else document.getElementById("snow")?.remove();
 }

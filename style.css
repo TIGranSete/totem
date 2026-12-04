@@ -92,6 +92,9 @@ body{
   width:auto;
   object-fit:contain;
 }
+body.theme-natal .brand-logo{
+  height:clamp(30px, 8vh, 90px);
+}
 .mascote{
   height:clamp(30px, 8vh, 90px);
   width:auto;
